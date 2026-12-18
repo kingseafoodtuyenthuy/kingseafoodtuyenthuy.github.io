@@ -39,7 +39,12 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .strip{background:linear-gradient(180deg,#0739a8,#04236b);color:#fff;padding:12px 0 34px;position:relative}
 .tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
 .tags li{border:1px solid rgba(241,217,160,.55);background:rgba(255,255,255,.08);border-radius:99px;padding:5px 13px;font-size:13.5px;color:var(--gold2)}
-.strip p{text-align:center;margin:10px 0 0;color:#d6e4ff;font-size:15px}
+.intro{text-align:center;padding-top:10px}
+.intro h2{font-family:"Playfair Display",Georgia,serif;font-size:clamp(24px,5.5vw,34px);line-height:1.15;margin:0 auto;max-width:18em;background:linear-gradient(180deg,#fff8e6,var(--gold2) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{max-width:36em;margin:12px auto 0;color:#d6e4ff;font-size:16px;text-align:center}
+.vals{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:14px 0 0;color:#e8f0ff}
+.vals b{color:var(--gold2);font-family:"Playfair Display",Georgia,serif;font-size:20px;margin-right:4px}
+.go{display:inline-flex;align-items:center;min-height:48px;margin:18px 0 16px;padding:0 26px;border-radius:99px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1306;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(201,162,90,.35)}
 .strip .sea{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:30px;display:block}
 </style>
 <header class="hero">
@@ -52,9 +57,12 @@ button,input,select,textarea{font:inherit;font-size:16px}
   </div>
 </header>
 <div class="strip">
-  <div class="wrap">
+  <div class="wrap intro">
+    <h2>Tinh hoa đồ sông &amp; hải sản tươi sống tại Điện Biên Phủ</h2>
+    <p>Kingseafood Tuyến Thuý mang hương vị tươi ngon từ miền xuôi lên núi rừng Tây Bắc. Cá lăng, cá tầm, cá sông tự nhiên, tôm, mực, ngao… từng con đều được chọn kỹ trước khi đến tay khách — tươi, sạch, an toàn và giữ trọn vị tự nhiên.</p>
+    <ul class="vals"><li><b>Tâm</b> trong từng sản phẩm</li><li><b>Tín</b> trong từng lần phục vụ</li></ul>
+    <a class="go" href="#chon">Đặt hàng ngay bên dưới ↓</a>
     <ul class="tags"><li>Giao toàn quốc</li><li>Giao 9h–12h · 14h30–17h</li><li>Nhận sỉ nhà hàng, thương lái</li></ul>
-    <p>Chọn món, chọn số lượng, bấm gửi — nhà em gọi lại báo giá và giao tận nơi.</p>
   </div>
   <svg class="sea" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q150 0 300 14 T600 14 T900 14 T1200 14 V30 H0Z" fill="var(--bg)"/></svg>
 </div>
@@ -81,7 +89,7 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .note{color:var(--soft);font-size:14px;margin:14px 0 0}
 </style>
 <main class="wrap">
-<section class="sec">
+<section class="sec" id="chon">
   <h2><span>01</span>Chọn hải sản</h2>
   <div class="cats" id="cats" role="toolbar" aria-label="Danh mục"></div>
   <div class="grid" id="grid"></div>
