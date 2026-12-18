@@ -78,7 +78,8 @@ button,input,select,textarea{font:inherit;font-size:16px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .p.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
 .p .top{display:flex;gap:12px;align-items:center}
-.p .ic{flex:none;width:56px;height:56px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(160deg,#0d3359,#06192f)}
+.p .ic{flex:none;width:76px;height:76px;border-radius:14px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,#0d3359,#06192f);box-shadow:0 0 0 1px rgba(201,162,90,.45)}
+.p .ic img{width:100%;height:100%;object-fit:cover;display:block}
 .p h3{font-size:17px;font-weight:600}
 .p small{color:var(--soft);font-size:13px;display:block}
 .p .min{color:var(--acc);font-size:12.5px}
@@ -191,15 +192,15 @@ const ICON={
 // u: đơn vị, m: tối thiểu, s: bước tăng
 const KG={u:'kg',m:1,s:0.5};
 const P=[
- {id:'catam',n:'Cá tầm',d:'Bơi sống tại sạp',c:'Cá',i:'fish',...KG},
- {id:'chepgion',n:'Cá chép giòn',d:'Thịt dai, giòn sần sật',c:'Cá',i:'fish',...KG},
- {id:'calang',n:'Cá lăng',d:'Ít xương, hợp lẩu',c:'Cá',i:'fish',...KG},
- {id:'tom',n:'Tôm',d:'Tôm tươi sống',c:'Tôm, cua',i:'shrimp',...KG},
- {id:'cua',n:'Cua biển',d:'Cua chắc thịt',c:'Tôm, cua',i:'crab',...KG},
- {id:'ngao',n:'Ngao trắng',d:'Ngao sạch cát',c:'Ngao, sò',i:'clam',u:'kg',m:0.5,s:0.5},
- {id:'muc',n:'Mực',d:'Mực tươi',c:'Mực, bạch tuộc',i:'squid',...KG},
- {id:'bachtuoc',n:'Bạch tuộc',d:'Bạch tuộc tươi',c:'Mực, bạch tuộc',i:'squid',...KG},
- {id:'sua',n:'Sứa biển tươi',d:'Sứa giòn, làm gỏi',c:'Khác',i:'jelly',u:'gói',m:1,s:1}
+ {id:'catam',n:'Cá tầm',d:'Bơi sống tại sạp',c:'Cá',i:'fish',...KG,img:'sp-catam.jpg'},
+ {id:'chepgion',n:'Cá chép giòn',d:'Thịt dai, giòn sần sật',c:'Cá',i:'fish',...KG,img:'sp-chepgion.jpg'},
+ {id:'calang',n:'Cá lăng',d:'Ít xương, hợp lẩu',c:'Cá',i:'fish',...KG,img:'sp-calang.jpg'},
+ {id:'tom',n:'Tôm',d:'Tôm tươi sống',c:'Tôm, cua',i:'shrimp',...KG,img:'sp-tom.jpg'},
+ {id:'cua',n:'Cua biển',d:'Cua chắc thịt',c:'Tôm, cua',i:'crab',...KG,img:'sp-cua.jpg'},
+ {id:'ngao',n:'Ngao trắng',d:'Ngao sạch cát',c:'Ngao, sò',i:'clam',u:'kg',m:0.5,s:0.5,img:'sp-ngao.jpg'},
+ {id:'muc',n:'Mực',d:'Mực tươi',c:'Mực, bạch tuộc',i:'squid',...KG,img:'sp-muc.jpg'},
+ {id:'bachtuoc',n:'Bạch tuộc',d:'Bạch tuộc tươi',c:'Mực, bạch tuộc',i:'squid',...KG,img:'sp-bachtuoc.jpg'},
+ {id:'sua',n:'Sứa biển tươi',d:'Sứa giòn, làm gỏi',c:'Khác',i:'jelly',u:'gói',m:1,s:1,img:'sp-sua.jpg'}
 ];
 const BY=Object.fromEntries(P.map(p=>[p.id,p]));
 const TO=[{n:'Anh Tuyến – 0915 979 375',p:'0915979375'},{n:'Chị Thuý – 0366 744 704',p:'0366744704'}];
@@ -219,7 +220,7 @@ function drawGrid(){
   $('grid').innerHTML=P.filter(p=>S.cat==='Tất cả'||p.c===S.cat).map(p=>{
     const q=S.cart[p.id]||0;
     return `<div class="p${q?' on':''}" data-id="${p.id}">
-      <div class="top"><div class="ic">${ICON[p.i]}</div><div><h3>${p.n}</h3><small>${p.d}</small><small class="min">${lbl(p)}</small></div></div>
+      <div class="top"><div class="ic">${p.img?`<img src="${p.img}" alt="${p.n}" width="76" height="76" loading="lazy">`:ICON[p.i]}</div><div><h3>${p.n}</h3><small>${p.d}</small><small class="min">${lbl(p)}</small></div></div>
       <div class="qty"><button type="button" data-a="-" aria-label="Bớt ${p.n}">−</button>
       <input id="q-${p.id}" inputmode="${p.s<1?'decimal':'numeric'}" value="${q?fmt(q):''}" placeholder="0" aria-label="Số lượng ${p.n} (${p.u})">
       <button type="button" data-a="+" aria-label="Thêm ${p.n}">+</button><span>${p.u}</span></div></div>`;
